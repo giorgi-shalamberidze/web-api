@@ -9,7 +9,7 @@ namespace WorkProject.Data
         {
         }
 
-        public DbSet<BlogPost> BlogPosts { get; set; };
+        public DbSet<BlogPost> BlogPosts { get; set; }
         public DbSet<User> Users { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -17,14 +17,14 @@ namespace WorkProject.Data
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<User>().HasData(
-                new User { Username = "Admin", Password = "password123", Role = "Admin" },
-                new User { Username = "user", Password = "password123", Role = "User" },
-                new User { Username = "guest", Password = "password123", Role = "guest" }
+                new User { Id = 1, Username = "Admin", Password = "password123", Role = "Admin" },
+                new User { Id = 2, Username = "user", Password = "password123", Role = "User" },
+                new User { Id = 3, Username = "guest", Password = "password123", Role = "guest" }
                 );
             modelBuilder.Entity<BlogPost>().HasData(
                 new BlogPost
                 {
-                    Id = 1, // 👈 მნიშვნელოვანია: Seeding-ის დროს ID ხელით უნდა მივუთითოთ!
+                    Id = 1, 
                     Title = "book1",
                     Content = "testing",
                     Author = "giorgi",
